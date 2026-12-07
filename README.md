@@ -2,4 +2,4 @@
 
 This is my current portfolio, developped using Vue, Typescript and BootstrapVueNext
 
-[portfolio-teva-petorin.vercel.app](https://portfolio-teva-petorin.vercel.app/)
+[https://tev4.github.io/portfolio/en](https://tev4.github.io/portfolio/en)
