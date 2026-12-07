@@ -41,8 +41,8 @@ export const projects: Project[] = [
     id: "workout_timer",
     title: "Workout Timer",
     homeTitle: true,
-    subtitle_fr: "Application de minuteurs d'intervalles pour Android",
-    subtitle_en: "Reminder application for Windows",
+    subtitle_fr: "Application de minuteurs d'intervalles",
+    subtitle_en: "Interval Timer app",
     techStack: ["Vibe Coding", "Kotlin", "Android"],
     description_fr:
       "Application Android qui permet de créer des minuteurs customisables pour s'entraîner ou pour faire d'autres choses. J'ai développé cette application complètement en vibe-coding en un peu plus de 3 jours (24h+) en incluant tout le design. Je vous suggère fortement de tester l'application en téléchargeant l'APK sur le dépôt Github si vous le pouvez pour voir tout les détails (sons et animations).",
