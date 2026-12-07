@@ -6,6 +6,7 @@ import { useLanguage } from "@/composables/useLanguage";
 
 const props = defineProps<{
   project: string;
+  homeImage?: number;
   title?: string;
   directlink?: string;
   github?: string;
@@ -24,7 +25,7 @@ const imageModules = import.meta.glob("/src/assets/project_images/*/*.webp", {
 const myCarousel = useTemplateRef("project_carousel");
 
 const images = ref<string[]>([]);
-const loadedImagesCache = ref<{ [key: string]: string }>({}); // Cache the first image
+const loadedImagesCache = ref<{ [key: string]: string }>({}); // Cache the chosen image
 const isLoaded = ref(false); // False while the card shows its ghost placeholder
 
 // Resolves once the browser actually has the image decoded (or failed)
@@ -36,9 +37,17 @@ const waitForImage = (url: string) =>
     img.src = url;
   });
 
+const imageNumber = (path: string) => {
+  const match = path.match(/(\d+)\.webp$/);
+  return match ? parseInt(match[1], 10) : 0;
+};
+
 const loadProjectImage = async (project: string) => {
+  const requested = props.homeImage ?? 1;
+  const cacheKey = `${project}:${requested}`;
+
   // If already cached, just use it
-  const cached = loadedImagesCache.value[project];
+  const cached = loadedImagesCache.value[cacheKey];
   if (cached) {
     images.value = [cached];
     isLoaded.value = true;
@@ -46,27 +55,23 @@ const loadProjectImage = async (project: string) => {
   }
 
   const prefix = `/src/assets/project_images/${project}/`;
-
-  // Only the first image is shown on the card: filter by project, sort by filename number
-  const firstEntry = Object.entries(imageModules)
+  const entries = Object.entries(imageModules)
     .filter(([path]) => path.startsWith(prefix))
-    .sort(([pathA], [pathB]) => {
-      const getNumber = (path: string) => {
-        const match = path.match(/(\d+)\.webp$/);
-        return match ? parseInt(match[1], 10) : 0;
-      };
-      return getNumber(pathA) - getNumber(pathB);
-    })[0];
+    .sort(([pathA], [pathB]) => imageNumber(pathA) - imageNumber(pathB));
 
-  if (!firstEntry) {
+  // Show the configured image, falling back to the first one if it's missing
+  const chosen =
+    entries.find(([path]) => imageNumber(path) === requested) ?? entries[0];
+
+  if (!chosen) {
     isLoaded.value = true;
     return;
   }
 
-  const firstImageUrl = (await firstEntry[1]()) as string;
-  images.value = [firstImageUrl];
-  await waitForImage(firstImageUrl);
-  loadedImagesCache.value[project] = firstImageUrl;
+  const imageUrl = (await chosen[1]()) as string;
+  images.value = [imageUrl];
+  await waitForImage(imageUrl);
+  loadedImagesCache.value[cacheKey] = imageUrl;
   isLoaded.value = true;
 };
 

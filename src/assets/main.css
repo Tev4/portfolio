@@ -62,10 +62,11 @@ main {
     z-index 0s 100ms;
 }
 
-/* vertical spacing between card rows, without trailing space after the last
-   row (which would create a scrollbar when all cards already fit) */
+/* vertical spacing between card rows, plus the same gap below the last row */
 .card-grid-container .row {
-  row-gap: 1.5rem;
+  --card-gap: 1.5rem;
+  row-gap: var(--card-gap);
+  padding-bottom: var(--card-gap);
 }
 
 .carousel-inner img {

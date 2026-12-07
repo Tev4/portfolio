@@ -18,6 +18,7 @@ const projectList = ref(projects);
         <ProjectCard
           v-for="project in projectList"
           :project="project.id"
+          :home-image="project.homeImage"
           :title="project.homeTitle ? project.title : undefined"
           :directlink="project.directLink"
           :github="project.githubLink"

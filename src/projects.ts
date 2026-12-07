@@ -3,6 +3,8 @@ export interface Project {
   id: string;
   title: string;
   homeTitle: boolean;
+  /** 1-based image number to show on the home card (e.g. 2 → 2.webp). Defaults to 1. */
+  homeImage?: number;
   subtitle_fr?: string;
   subtitle_en?: string;
 
@@ -36,6 +38,20 @@ export const projects: Project[] = [
     directLink: "https://www.empoweredfutures.ca/",
   },
   {
+    id: "workout_timer",
+    title: "Workout Timer",
+    homeTitle: true,
+    subtitle_fr: "Application de rappels pour Windows",
+    subtitle_en: "Reminder application for Windows",
+    techStack: ["Vibe Coding", "Kotlin"],
+    description_fr:
+      "Application Android qui permet de créer des minuteurs customisables pour s'entraîner ou pour faire d'autres choses. J'ai développé cette application complètement en vibe-coding en un peu plus de 3 jours (24h+) en incluant tout le design. Je vous suggère fortement de tester l'application en téléchargeant l'APK sur le dépôt Github si vous le pouvez pour voir tout les détails (sons et animations).",
+    description_en:
+      "Android app to create custom Workout (or whatever you want) Timers. I completely vibe-coded this app in a little more than 3 days (24h+) including all design. I highly suggest that you try the app for yourself by downloading the APK on the Github repository to see all the details (sounds and animations).",
+    githubLink: "https://github.com/Tev4/interval-workout-app",
+    homeImage: 11,
+  },
+  {
     id: "simple_reminders",
     title: "Simple Reminders",
     homeTitle: true,
@@ -61,6 +77,7 @@ export const projects: Project[] = [
       "J'ai participé au développement de cette application lors de mon alternance pendant mon Bachelor Développeur Web, j'ai créé tout ce que vous pouvez voir dans les captures d'écran (sauf les autres parties de la sidebar et les header/footer). Si vous voulez en savoir plus sur certaines images, vous pouvez me demander directement.",
     description_en:
       "I participated in the development of this application during my internship while pursuing my professional training in Applied Sciences. I created everything you see in the screenshots (except the other menus on the sidebar and the header/footer). If you'd like to know more about any specific image, feel free to ask me directly.",
+    homeImage: 4,
   },
   {
     id: "scuffedify",
@@ -73,6 +90,7 @@ export const projects: Project[] = [
       "Application web développée dans le cadre de mon Bachelor Développeur Web, en utilisant React avec Redux, celle-ci est directement liée à l'API officielle de Spotify. Il faut posséder un compte Spotify premium pour avoir accès aux fonctionnalités.",
     description_en:
       "Web application developed as part of my professional training in Applied Sciences, using React with Redux. It connects directly to the official Spotify API. A Spotify Premium account is required to access the features.",
+    homeImage: 4,
     directLink: "https://tev4.github.io/scuffedify/",
     githubLink: "https://github.com/Tev4/scuffedify",
   },
@@ -88,6 +106,7 @@ export const projects: Project[] = [
       "Cette interface web était le projet de fin d'études pour mon BTS, j'ai créé celle-ci pour numériser la gestion des frais de l'entreprise CIGEC et les aider à transitionner vers le numérique.",
     description_en:
       "This web interface was my final project for my two-year College Diploma in Technical Training in Computer Science. I developed it to digitize expense management for the company CIGEC and assist with their transition to digital tools.",
+    homeImage: 8,
     githubLink: "https://github.com/Tev4/ServeurCigec",
   },
   {
@@ -113,6 +132,7 @@ export const projects: Project[] = [
       "Jeu vidéo dans lequel vous incarnez un sorcier qui doit défendre son château, la vitesse du jeu augmente avec le temps, ce qui rend très difficile pour les joueurs de rester en vie en pendant longtemps les fichiers sont disponibles sur le dépôt Github ainsi qu'un site web qui explique les controles du jeu.",
     description_en:
       "A video game where you play as a wizard defending your castle. The game speed increases over time, making it very challenging for players to survive for long. The files are available on the GitHub repository, along with a website explaining the game controls.",
+    homeImage: 2,
     directLink: "https://tev4.github.io/Wizard_Defender_Website/",
     githubLink: "https://github.com/Tev4/Wizard_Defender",
   },
@@ -140,6 +160,7 @@ export const projects: Project[] = [
       "Cette application Windows a été réalisée avec l'outil Qt. Celle ci reçoit des trames provenant d'un serveur Python pour simuler la course (Vous pouvez les voir en bas à droite). Ensuite les données sont lues et interprêtées pour mettre à jour tout les champs en temps réel et tracer le parcours du coureur.",
     description_en:
       "This Windows application was developed using the Qt framework. It receives data frames from a Python server to simulate the race (visible at the bottom right). The data is then read and interpreted to update all fields in real time and to plot the runner’s path.",
+    homeImage: 2,
     githubLink: "https://github.com/Tev4/ExempleRealisationQt",
   },
 ];
