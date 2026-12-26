@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from "vue";
 import { useDark } from "@vueuse/core";
 import { useLanguage } from "@/composables/useLanguage";
 import frFlag from "@/assets/flags/fr.svg";
@@ -7,6 +8,25 @@ import usFlag from "@/assets/flags/us.svg";
 const isDark = useDark();
 
 const { language, changeLanguage } = useLanguage();
+
+// Keep the content offset anchored to the navbar's bottom edge, even when its
+// icons appear/disappear and its height changes.
+let navbarObserver: ResizeObserver | undefined;
+
+onMounted(() => {
+  const nav = document.querySelector<HTMLElement>(".navbar");
+  if (!nav) return;
+  const syncHeight = () =>
+    document.documentElement.style.setProperty(
+      "--navbar-height",
+      `${nav.getBoundingClientRect().height}px`,
+    );
+  syncHeight();
+  navbarObserver = new ResizeObserver(syncHeight);
+  navbarObserver.observe(nav);
+});
+
+onUnmounted(() => navbarObserver?.disconnect());
 </script>
 
 <template>
@@ -402,7 +422,7 @@ const { language, changeLanguage } = useLanguage();
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .navbar-brand {
     transform: translateX(1.8rem);
     -webkit-transform: translateX(1.8rem);
@@ -448,7 +468,7 @@ const { language, changeLanguage } = useLanguage();
 .offcanvas-brow {
   align-items: center;
 }
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   #nav-offcanvas .language-toggle {
     margin-left: 0 !important;
     margin-right: 0 !important;

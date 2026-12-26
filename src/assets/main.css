@@ -2,7 +2,7 @@
 
 #app {
   margin: 0 auto;
-  padding: 2rem 2rem 0;
+  padding: 0 clamp(0px, calc(2vw - 1rem), 2rem) 0;
   font-weight: normal;
 }
 
@@ -11,32 +11,11 @@
     place-items: top;
     width: 100%;
   }
-
-  #app {
-    padding: 0 0;
-  }
 }
 
+/* Fixed 1.5rem gap (same as the home card row gap) below the navbar on every page. */
 main {
-  margin-top: 7rem !important;
-}
-
-@media (max-width: 264px) {
-  main {
-    margin-top: 6.5rem !important;
-  }
-}
-
-@media (min-width: 264px) and (max-width: 768px) {
-  main {
-    margin-top: 4.25rem !important;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-  main {
-    margin-top: 5rem !important;
-  }
+  margin-top: calc(var(--navbar-height, 5.5rem) + 1.5rem) !important;
 }
 
 .card {
@@ -60,6 +39,12 @@ main {
   -ms-transition:
     transform 0.2s 0s ease-in-out,
     z-index 0s 100ms;
+}
+
+/* shrink smoothly below the original 1320px max width instead of stepping
+   through Bootstrap's fixed container breakpoints */
+.card-grid-container {
+  max-width: min(100%, 82.5rem);
 }
 
 /* vertical spacing between card rows, plus the same gap below the last row */
@@ -148,20 +133,104 @@ main {
      pixels inside a wider box, showing the zoom cursor over empty space */
   width: auto !important;
   height: auto;
-  max-width: 75%;
-  /* scale continuously with the viewport: cap by screen height, and by screen
-     width on narrow screens so tall images don't dominate mobile layouts */
-  max-height: min(60vh, 60vw);
+  /* fill the slide while leaving a small margin so the background shows */
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
   margin: auto !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   cursor: zoom-in;
 }
 
-/* The side arrows must not overlap the centered image: Bootstrap gives the
-   arrows 15% of the carousel width and the image is 75% of it, so narrowing
-   the arrows keeps their clickboxes clear of the image. */
+/* The controls themselves are circular buttons, so only clicks on the circle
+   navigate; they sit just inside the centered image's edges. */
 .detail_carousel .carousel-control-prev,
 .detail_carousel .carousel-control-next {
-  width: 10%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 1;
+}
+
+.detail_carousel .carousel-control-prev {
+  left: 2rem;
+}
+
+.detail_carousel .carousel-control-next {
+  right: 2rem;
+}
+
+/* Chevron size stays unchanged, centered inside the circular button */
+.detail_carousel .carousel-control-prev-icon,
+.detail_carousel .carousel-control-next-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background-size: 1.5rem 1.5rem;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.detail_carousel .carousel-control-prev-icon {
+  margin-right: 4px;
+}
+
+.detail_carousel .carousel-control-next-icon {
+  margin-left: 4px;
+}
+
+html:not(.dark) .detail_carousel .carousel-control-prev-icon,
+html:not(.dark) .detail_carousel .carousel-control-next-icon {
+  filter: none;
+}
+
+/* In mobile layout (navbar icons hidden), arrow clickboxes span the carousel's
+   full height with circular chevrons. */
+@media (max-width: 767.98px) {
+  .detail_carousel .carousel-control-prev,
+  .detail_carousel .carousel-control-next {
+    top: 0;
+    bottom: 0;
+    width: 18%;
+    height: auto;
+    transform: none;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .detail_carousel .carousel-control-prev {
+    left: 0;
+  }
+
+  .detail_carousel .carousel-control-next {
+    right: 0;
+  }
+
+  /* circular chevron background like desktop, inside the full-height clickbox */
+  .detail_carousel .carousel-control-prev-icon,
+  .detail_carousel .carousel-control-next-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    padding: 0;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-size: 1.5rem 1.5rem;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  html:not(.dark) .detail_carousel .carousel-control-prev-icon,
+  html:not(.dark) .detail_carousel .carousel-control-next-icon {
+    filter: none;
+  }
 }
 
 .detail_carousel .carousel {
@@ -179,8 +248,7 @@ main {
   align-items: center;
   justify-content: center;
   height: 100%;
+  overflow: hidden;
 }
 
-.detail_carousel .carousel-indicators {
-  bottom: -3rem;
-}
+
